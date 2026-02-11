@@ -135,7 +135,7 @@ const benefits = [
     icon: "/figmaAssets/mask-group-9.png",
     title: "Great value for money",
     description:
-      "Get the power of dedicated design team at fraction of the cost of full-time employee. ($54k/yr vs. $112k/yr).",
+      "Save up to 60% compared to setting up your own entities and local HR departments.",
   },
   {
     icon: "/figmaAssets/mask-group-8.png",
@@ -229,6 +229,45 @@ const pricingPlans = [
       "Tax form collection",
       "Instant transfers",
     ],
+  },
+];
+
+const blogPosts = [
+  {
+    image: "/figmaAssets/place-image-here.png",
+    category: "GLOBAL HIRING",
+    title: "How EOR is shaping the future of remote work",
+    excerpt: "Discover how Employer of Record services are enabling companies to hire anywhere...",
+  },
+  {
+    image: "/figmaAssets/place-image-here-1.png",
+    category: "COMPLIANCE",
+    title: "Navigating international labor laws in 2026",
+    excerpt: "Stay ahead of changing regulations with our comprehensive global compliance guide...",
+  },
+  {
+    image: "/figmaAssets/place-image-here-2.png",
+    category: "PAYROLL",
+    title: "Multi-currency payroll: Challenges and solutions",
+    excerpt: "Managing payments across borders doesn't have to be complicated. Here's how...",
+  },
+  {
+    image: "/figmaAssets/place-image-here-3.png",
+    category: "CULTURE",
+    title: "Building team culture in a distributed world",
+    excerpt: "Tips and strategies for maintaining engagement with your international team...",
+  },
+  {
+    image: "/figmaAssets/place-image-here-4.png",
+    category: "ECONOMICS",
+    title: "The cost-benefit analysis of global expansion",
+    excerpt: "Is your company ready to go global? We break down the numbers for 2026...",
+  },
+  {
+    image: "/figmaAssets/place-image-here-5.png",
+    category: "TECH",
+    title: "Modern HR stacks for international companies",
+    excerpt: "The essential tools every global operations leader needs in their arsenal...",
   },
 ];
 
@@ -482,6 +521,35 @@ export const HomePage = (): JSX.Element => {
               </motion.div>
             ))}
           </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="flex justify-between items-center"
+          >
+            <img
+              className="w-[330px] h-[15px]"
+              alt="Vector"
+              src="/figmaAssets/vector-292.svg"
+            />
+            <img
+              className="w-[317px] h-[15px]"
+              alt="Vector"
+              src="/figmaAssets/vector-293.svg"
+            />
+          </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mt-12"
+          >
+            <Button className="bg-[#b9fd50] text-[#111204] hover:bg-[#a8ec3f] h-14 px-8 [font-family:'Outfit',Helvetica] font-medium text-base hover-elevate active-elevate-2">
+              See Pricing
+            </Button>
+          </motion.div>
         </div>
       </section>
 
@@ -528,6 +596,25 @@ export const HomePage = (): JSX.Element => {
               </motion.div>
             ))}
           </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="flex justify-center"
+          >
+            <Button
+              variant="outline"
+              className="h-16 px-8 border-[#111204] text-[#111204] hover:bg-[#111204] hover:text-white [font-family:'Outfit',Helvetica] font-normal text-lg hover-elevate active-elevate-2"
+            >
+              <img
+                className="w-[25px] h-[25px] mr-3"
+                alt="Load more icon"
+                src="/figmaAssets/mask-group-11.png"
+              />
+              View More Case Studies
+            </Button>
+          </motion.div>
         </div>
       </section>
 
@@ -568,6 +655,25 @@ export const HomePage = (): JSX.Element => {
               </motion.div>
             ))}
           </motion.div>
+
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="flex justify-center"
+          >
+            <Button
+              variant="ghost"
+              className="text-white hover:text-[#b9fd50] [font-family:'Inter',Helvetica] font-light text-lg"
+            >
+              <img
+                className="w-[25px] h-[25px] mr-3"
+                alt="Load more icon"
+                src="/figmaAssets/mask-group-3.png"
+              />
+              View All Services
+            </Button>
+          </motion.div>
         </div>
       </section>
 
@@ -602,32 +708,51 @@ export const HomePage = (): JSX.Element => {
             </motion.p>
           </div>
 
-          <div className="grid grid-cols-3 gap-x-[100px] gap-y-[80px]">
-            {benefits.map((benefit, index) => (
-              <motion.div 
-                key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.05 }}
-                whileHover={{ scale: 1.05 }}
-                className="group"
-              >
-                <div className="w-12 h-12 mb-6 bg-[#b9fd50]/10 rounded-xl flex items-center justify-center group-hover:bg-[#b9fd50] transition-colors">
-                  <img
-                    className="w-6 h-6 filter invert group-hover:invert-0 transition-all"
-                    alt={benefit.title}
-                    src={benefit.icon}
-                  />
-                </div>
-                <h3 className="[font-family:'Outfit',Helvetica] font-medium text-white text-xl tracking-[-0.20px] leading-[normal] mb-3">
-                  {benefit.title}
-                </h3>
-                <p className="[font-family:'Outfit',Helvetica] font-normal text-[#9593a4] text-base tracking-[-0.16px] leading-[23px]">
-                  {benefit.description}
-                </p>
-              </motion.div>
-            ))}
+          <motion.div 
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            className="text-center mt-12 mb-16"
+          >
+            <Button className="bg-[#b9fd50] text-[#111204] hover:bg-[#a8ec3f] h-14 px-8 [font-family:'Outfit',Helvetica] font-medium text-base hover-elevate active-elevate-2">
+              See Pricing
+            </Button>
+          </motion.div>
+
+          <div className="relative">
+            <img
+              className="absolute inset-0 w-full h-full opacity-20"
+              alt="Background grid"
+              src="/figmaAssets/group-427320530.png"
+            />
+
+            <div className="grid grid-cols-3 gap-x-[100px] gap-y-[80px] relative z-10">
+              {benefits.map((benefit, index) => (
+                <motion.div 
+                  key={index}
+                  initial={{ opacity: 0, y: 30 }}
+                  whileInView={{ opacity: 1, y: 0 }}
+                  viewport={{ once: true }}
+                  transition={{ delay: index * 0.05 }}
+                  whileHover={{ scale: 1.05 }}
+                  className="group"
+                >
+                  <div className="w-12 h-12 mb-6 bg-[#b9fd50]/10 rounded-xl flex items-center justify-center group-hover:bg-[#b9fd50] transition-colors">
+                    <img
+                      className="w-6 h-6 filter invert group-hover:invert-0 transition-all"
+                      alt={benefit.title}
+                      src={benefit.icon}
+                    />
+                  </div>
+                  <h3 className="[font-family:'Outfit',Helvetica] font-medium text-white text-xl tracking-[-0.20px] leading-[normal] mb-3">
+                    {benefit.title}
+                  </h3>
+                  <p className="[font-family:'Outfit',Helvetica] font-normal text-[#9593a4] text-base tracking-[-0.16px] leading-[23px]">
+                    {benefit.description}
+                  </p>
+                </motion.div>
+              ))}
+            </div>
           </div>
         </div>
       </section>
@@ -654,6 +779,14 @@ export const HomePage = (): JSX.Element => {
             viewport={{ once: true }}
             className="relative max-w-[1000px] mx-auto"
           >
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute left-[-130px] top-1/2 -translate-y-1/2 w-[104px] h-[104px]"
+            >
+              <ChevronLeftIcon className="w-12 h-12" />
+            </Button>
+
             <Card className="bg-[#f8f8f8] border-[#d9d9d9] shadow-[0px_6px_12px_#0000000d] rounded-[40px]">
               <CardContent className="p-16 flex items-center gap-12">
                 <div className="flex-1">
@@ -683,6 +816,14 @@ export const HomePage = (): JSX.Element => {
                 </div>
               </CardContent>
             </Card>
+
+            <Button
+              variant="ghost"
+              size="icon"
+              className="absolute right-[-130px] top-1/2 -translate-y-1/2 w-[104px] h-[104px]"
+            >
+              <ChevronRightIcon className="w-12 h-12" />
+            </Button>
           </motion.div>
         </div>
       </section>
@@ -736,6 +877,43 @@ export const HomePage = (): JSX.Element => {
                     </Button>
                   </CardContent>
                 </Card>
+              </motion.div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      <section className="py-24 bg-[#111204]">
+        <div className="container mx-auto px-6">
+          <motion.div 
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true }}
+            className="text-center mb-16"
+          >
+            <div className="text-[#b9fd50] font-bold tracking-widest mb-4">OUR BLOG</div>
+            <h2 className="text-white text-5xl font-bold">Latest from Hiredesk</h2>
+          </motion.div>
+
+          <div className="grid grid-cols-3 gap-8">
+            {blogPosts.map((post, index) => (
+              <motion.div 
+                key={index}
+                variants={fadeIn}
+                whileHover={{ y: -10 }}
+                className="bg-white/5 rounded-3xl overflow-hidden border border-white/10"
+              >
+                <div className="aspect-[1.5] overflow-hidden">
+                  <img src={post.image} alt={post.title} className="w-full h-full object-cover transition-transform duration-500 hover:scale-110" />
+                </div>
+                <div className="p-8">
+                  <div className="text-[#b9fd50] font-bold text-sm mb-4">{post.category}</div>
+                  <h3 className="text-white text-2xl font-bold mb-4">{post.title}</h3>
+                  <p className="text-white/60 mb-6">{post.excerpt}</p>
+                  <Button variant="ghost" className="text-white p-0 hover:text-[#b9fd50]">
+                    Read More <ArrowRightIcon className="ml-2 w-4 h-4" />
+                  </Button>
+                </div>
               </motion.div>
             ))}
           </div>
