@@ -1,3 +1,4 @@
+@tailwind base;
 @tailwind components;
 @tailwind utilities;
 
@@ -11,9 +12,6 @@
   --neutrallight-grey: rgba(205, 208, 216, 1);
   --neutralwhite: rgba(255, 255, 255, 1);
   --s-2: rgba(20, 20, 43, 1);
-}
-
-:root {
   --animate-spin: spin 1s linear infinite;
 }
 
@@ -119,10 +117,6 @@
     transform: translateY(calc(-100% - var(--gap)));
   }
 }
-
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
 
 @layer base {
   :root {
